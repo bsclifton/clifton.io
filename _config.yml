@@ -1,6 +1,6 @@
 # Welcome to Jekyll!
 #
-# This config file is meant for settings that affect your whole blog, values
+# This config file is meant for settings that affect your whole site, values
 # which you are expected to set up once and rarely edit after that. If you find
 # yourself editing this file very often, consider using Jekyll's data files
 # feature for the data you need to update frequently.
@@ -16,7 +16,7 @@
 title: Brian Clifton
 email: your-email@example.com
 description: >- # this means to ignore newlines until "baseurl:"
-baseurl: "" # the subpath of your site, e.g. /blog
+baseurl: "" # the subpath of your site, e.g. /subdir
 url: "https://clifton.io" # the base hostname & protocol for your site, e.g. http://example.com
 
 # generate social links in footer
@@ -25,11 +25,9 @@ github_username:  bsclifton
 linkedin_username: bsclifton
 
 # Build settings
-show_excerpts: true
 markdown: kramdown
 theme: minima
-plugins:
-  - jekyll-feed
+plugins: []
 
 # Exclude from processing.
 # The following items will not be processed, by default. Create a custom list
@@ -42,3 +40,11 @@ plugins:
 #   - vendor/cache/
 #   - vendor/gems/
 #   - vendor/ruby/
+
+# Jekyll 4 adds its own defaults (Gemfile, vendor/, etc.) to this list.
+exclude:
+  - AGENTS.md
+  - CLAUDE.md
+  - README.md
+  - upload.sh
+  - install.sh

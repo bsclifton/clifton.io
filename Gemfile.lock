@@ -136,7 +136,6 @@ PLATFORMS
 
 DEPENDENCIES
   jekyll
-  jekyll-feed
   minima (~> 2.0)
   tzinfo-data
   webrick

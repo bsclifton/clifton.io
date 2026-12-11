@@ -1,13 +1,13 @@
 ---
 layout: page
-title: 1994 Mercedes-Benz SL320 Gallery
-description: Pictures of my 1994 Mercedes-Benz SL320.
+title: "1994 Mercedes-Benz SL320 Gallery: Exterior"
+description: "Pictures of my 1994 Mercedes-Benz SL320: exterior."
 url: /cars/1994-sl320/gallery/
 permalink: /cars/1994-sl320/gallery/
 show_in_nav: false
 ---
 
-## Gallery
+## Gallery: Exterior
 
 See the [main information page here](/cars/1994-sl320/)
 
@@ -17,7 +17,7 @@ Pictures might take a while to load! Please be patient
 
 <hr>
 
-[forward to page 2 >](/cars/1994-sl320/gallery/2/)
+{% include gallery-index.html sections=site.data.sl320_gallery %}
 
 <hr>
 
@@ -31,7 +31,14 @@ Pictures might take a while to load! Please be patient
 <a href="/assets/cars-1994-sl320/sl008.jpg"><image src="/assets/cars-1994-sl320/sl008.jpg" /></a>
 <a href="/assets/cars-1994-sl320/sl009.jpg"><image src="/assets/cars-1994-sl320/sl009.jpg" /></a>
 <a href="/assets/cars-1994-sl320/sl010.jpg"><image src="/assets/cars-1994-sl320/sl010.jpg" /></a>
+<a href="/assets/cars-1994-sl320/sl011.jpg"><image src="/assets/cars-1994-sl320/sl011.jpg" /></a>
+<a href="/assets/cars-1994-sl320/sl012.jpg"><image src="/assets/cars-1994-sl320/sl012.jpg" /></a>
+<a href="/assets/cars-1994-sl320/sl013.jpg"><image src="/assets/cars-1994-sl320/sl013.jpg" /></a>
+<a href="/assets/cars-1994-sl320/sl014.jpg"><image src="/assets/cars-1994-sl320/sl014.jpg" /></a>
+<a href="/assets/cars-1994-sl320/sl018.jpg"><image src="/assets/cars-1994-sl320/sl018.jpg" /></a>
+<a href="/assets/cars-1994-sl320/sl019.jpg"><image src="/assets/cars-1994-sl320/sl019.jpg" /></a>
+<a href="/assets/cars-1994-sl320/sl020.jpg"><image src="/assets/cars-1994-sl320/sl020.jpg" /></a>
 
 <hr>
 
-[forward to page 2 >](/cars/1994-sl320/gallery/2/)
+{% include gallery-index.html sections=site.data.sl320_gallery %}

@@ -1,0 +1,14 @@
+{%- comment -%}
+  Index of gallery sections. Pass the section list from _data, e.g.:
+  {% include gallery-index.html sections=site.data.sl320_gallery %}
+{%- endcomment -%}
+<p class="gallery-index">
+  {%- for section in include.sections -%}
+    {%- if section.url == page.url -%}
+      <strong>{{ section.title }}</strong>
+    {%- else -%}
+      <a href="{{ section.url | relative_url }}">{{ section.title }}</a>
+    {%- endif -%}
+    {%- unless forloop.last %} | {% endunless -%}
+  {%- endfor -%}
+</p>
