@@ -1,6 +1,7 @@
 # AGENTS.md
 
-Notes for AI coding agents (and humans) working on this repo. See README.md for setup and deploy steps.
+Notes for AI coding agents (and humans) working on this repo. See README.md for setup, deploy
+steps, an overview of the site, and things to keep an eye on (update that list as things change).
 
 ## What this is
 
@@ -50,7 +51,7 @@ anything that touches layouts, includes or plugins.
 - `_includes/head.html`: minima's head without `{% feed_meta %}` (there is no feed) and without
   the Google Analytics include.
 - `_layouts/default-extended.html`: full-width layout used by the home page.
-- `assets/main.scss`: imports minima, then overrides styles. The `.post-header` and `.post-title`
+- `assets/main.scss`: loads minima with `@use`, then overrides styles. The `.post-header` and `.post-title`
   rules are NOT blog leftovers: minima's `page` layout uses them on About and the car pages.
 
 ## Car galleries
@@ -67,10 +68,8 @@ anything that touches layouts, includes or plugins.
 
 - Jekyll publishes any file without front matter as-is. When adding a file that isn't part of
   the site (notes, scripts, config), add it to `exclude:` in `_config.yml`.
-
 - jekyll-feed is still installed (minima requires it, so it stays in Gemfile.lock) and Jekyll
   loads it through the theme. `_plugins/minima_cleanup.rb` stops it from generating anything.
-- `_site_old/` is an old local build output that git ignores. It isn't part of the site.
 
 ## Verifying changes
 
