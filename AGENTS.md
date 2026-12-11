@@ -41,6 +41,10 @@ anything that touches layouts, includes or plugins.
 
 ## Customizations on top of minima
 
+- `_plugins/asset_version.rb`: the `versioned` filter adds `?v=<content hash>` to asset URLs so
+  browsers refetch changed files. Use it for any stylesheet, image or icon link:
+  `{{ "/assets/x.png" | versioned | relative_url }}`. `photo.html` already does.
+
 - `_plugins/external_links.rb`: every link to another site gets `rel="nofollow noopener"
   target="_blank"` at build time, plus `me` when it points to one of the accounts in
   `_data/accounts.yml`. Write plain links in pages and Markdown; don't add these by hand.

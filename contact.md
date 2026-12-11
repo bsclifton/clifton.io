@@ -8,7 +8,7 @@ permalink: /contact/
 ---
 
 <div class="contact-card email-card">
-  <img class="contact-card-icon" src="{{ '/assets/icons/email.svg' | relative_url }}" alt="Email" width="48" height="48" />
+  <img class="contact-card-icon" src="{{ '/assets/icons/email.svg' | versioned | relative_url }}" alt="Email" width="48" height="48" />
   <span>If you wanted to reach out and say hi, the preferred way is email:</span>
   <strong class="email-address">brian [at] clifton.me</strong>
 </div>
@@ -22,7 +22,7 @@ Other sites where I have an account:
   {%- assign account = entry[1] %}
   <li>
     <a class="contact-card account-card" href="{{ account.url }}" rel="me">
-      <img class="contact-card-icon" src="{{ account.icon | relative_url }}" alt="" width="48" height="48" />
+      <img class="contact-card-icon" src="{{ account.icon | versioned | relative_url }}" alt="" width="48" height="48" />
       <span class="account-description">{{ account.description }}</span>
       <span class="account-handle">{{ account.handle }}</span>
       <span class="account-name">{{ account.name }}</span>

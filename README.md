@@ -41,6 +41,7 @@ To update gems: `bundle update`, then build and compare the output before and af
 | `_data/accounts.yml` | The one list of my accounts on other sites (name, description, handle, link, icon). The Contact me page shows each as a card; other pages link to one by key, e.g. `{{ site.data.accounts.github.url }}` |
 | `_data/sl320_gallery.yml`, `_data/sec560_gallery.yml` | The sections of each car's photo gallery (Exterior, Interior, ...), shown as an index on every gallery page |
 | `_includes/`, `_layouts/` | Overrides of minima's header, head and default layout, plus the gallery index and the full-width home layout |
+| `_plugins/asset_version.rb` | The `versioned` filter: adds `?v=<content hash>` to stylesheet, photo and icon URLs so browsers fetch a file again when it changes |
 | `_plugins/external_links.rb` | Adds `rel="nofollow noopener" target="_blank"` to every link to another site (plus `me` for my own accounts) when the site is built |
 | `_plugins/minima_cleanup.rb` | Turns off minima extras the site doesn't use (the RSS feed and the old footer icons) |
 | `assets/main.scss` | minima's styles plus this site's overrides |
@@ -75,13 +76,18 @@ Will eventually be wired up to GitHub actions.
 
 ```
 ./upload.sh
-scp ./install.sh brian@clifton.io:~/
 ssh brian@clifton.io
-./install.sh
+./install_cliftonio.sh
 ```
 
-Each deploy unpacks into a new dated release folder on the server, so files removed from the site
-disappear on the next deploy.
+`upload.sh` builds the site, then copies both the site archive and `install.sh` to the server
+(saved there as `~/install_cliftonio.sh`).
+
+Each deploy unpacks into a new release folder on the server named with the date and time
+(e.g. `/srv/clifton.io-releases/2026-12-11_143027`), so files removed from the site disappear on
+the next deploy, and you can deploy as often as you like. The `/srv/clifton.io` link switches to
+the new release in one step. Earlier releases stay on the server: to roll back, point the link at
+an older folder.
 
 ### Things to keep an eye on
 

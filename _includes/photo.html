@@ -23,10 +23,10 @@
   {%- assign photo_src = "/assets/" | append: include.src -%}
 {%- endif -%}
 {%- capture photo_img -%}
-<img src="{{ photo_src | relative_url }}" alt="{{ alt | escape }}"{% if photo_width %} width="{{ photo_width }}" height="{{ photo_height }}"{% endif %} loading="{{ include.loading | default: 'lazy' }}" />
+<img src="{{ photo_src | versioned | relative_url }}" alt="{{ alt | escape }}"{% if photo_width %} width="{{ photo_width }}" height="{{ photo_height }}"{% endif %} loading="{{ include.loading | default: 'lazy' }}" />
 {%- endcapture -%}
 {%- if include.link == "false" -%}
 {{ photo_img }}
 {%- else -%}
-<a href="{{ '/assets/' | append: include.src | relative_url }}">{{ photo_img }}</a>
+<a href="{{ '/assets/' | append: include.src | versioned | relative_url }}">{{ photo_img }}</a>
 {%- endif -%}
