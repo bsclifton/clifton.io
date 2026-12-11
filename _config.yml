@@ -28,6 +28,12 @@ header_pages:
 # Build settings
 markdown: kramdown
 theme: minima
+
+# Hide Sass deprecation warnings that come from minima's own files (third-party code we
+# don't edit). Warnings from this site's Sass, like assets/main.scss, still show.
+sass:
+  quiet_deps: true
+
 plugins: []
 
 # Exclude from processing.

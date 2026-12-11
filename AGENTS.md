@@ -23,9 +23,11 @@ There is no blog: it was removed in Dec 2026 (old posts lived in `_posts/`, see 
 - These gems have newer major versions that Jekyll 4.4 doesn't allow yet: liquid 5, rouge 5,
   json 3, terminal-table 4 and unicode-display_width 3. They can move once a newer Jekyll
   supports them.
-- Builds print Sass deprecation warnings (`@import`, `lighten`/`darken`). They come from
-  minima 2.5.2's own Sass files, not this repo. They're harmless until a future Sass major
-  release removes that syntax.
+- minima 2.5.2's Sass uses deprecated syntax (`@import`, `lighten`/`darken`). Those warnings are
+  hidden with `sass: quiet_deps: true` in `_config.yml`; this repo's own Sass uses `@use` and
+  builds warning-free, so new warnings mean something in this repo needs attention. minima's
+  syntax will break only when a future Dart Sass 3.0 drops it (pin `sass-embedded` below 2.0
+  if that happens before a fix).
 
 To re-check: `bundle outdated` and `gem list '^minima$' --remote`.
 
@@ -42,8 +44,9 @@ anything that touches layouts, includes or plugins.
   and skips pages with `show_in_nav: false`.
 - No footer: `_layouts/default.html` is minima's default layout without the footer include, and
   `default-extended.html` leaves it out too. Contact links live on the Contact me page instead.
-- `_plugins/drop_theme_assets.rb`: keeps minima's unused `minima-social-icons.svg` out of the
-  build (`exclude` doesn't apply to theme files).
+- `_plugins/minima_cleanup.rb`: turns off minima extras that `_config.yml` can't: drops the
+  jekyll-feed generator (no `feed.xml`) and keeps the unused `minima-social-icons.svg` out of
+  the build.
 - `_includes/head.html`: minima's head without `{% feed_meta %}` (there is no feed) and without
   the Google Analytics include.
 - `_layouts/default-extended.html`: full-width layout used by the home page.
@@ -65,8 +68,8 @@ anything that touches layouts, includes or plugins.
 - Jekyll publishes any file without front matter as-is. When adding a file that isn't part of
   the site (notes, scripts, config), add it to `exclude:` in `_config.yml`.
 
-- Jekyll loads a theme's gem dependencies automatically, so jekyll-feed still runs through
-  minima and writes an empty `feed.xml`, even though it isn't in the Gemfile or `_config.yml`.
+- jekyll-feed is still installed (minima requires it, so it stays in Gemfile.lock) and Jekyll
+  loads it through the theme. `_plugins/minima_cleanup.rb` stops it from generating anything.
 - `_site_old/` is an old local build output that git ignores. It isn't part of the site.
 
 ## Verifying changes
