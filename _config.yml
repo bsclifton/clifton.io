@@ -19,10 +19,11 @@ description: >- # this means to ignore newlines until "baseurl:"
 baseurl: "" # the subpath of your site, e.g. /subdir
 url: "https://clifton.io" # the base hostname & protocol for your site, e.g. http://example.com
 
-# generate social links in footer
-twitter_username: _brianclifton
-github_username:  bsclifton
-linkedin_username: bsclifton
+# Pages shown in the header nav, in this order.
+header_pages:
+  - cars.md
+  - about.md
+  - contact.md
 
 # Build settings
 markdown: kramdown

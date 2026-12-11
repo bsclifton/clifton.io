@@ -5,7 +5,12 @@ Notes for AI coding agents (and humans) working on this repo. See README.md for 
 ## What this is
 
 Personal landing site for https://clifton.io, built with Jekyll and the minima theme.
-Pages: home (`index.md`), About (`about.md`), Cars (`cars.md` + `cars/`), and `404.html`.
+Pages: home (`index.md`), Cars (`cars.md` + `cars/`), About (`about.md`), Contact me
+(`contact.md`), and `404.html`. The header nav order is set by `header_pages` in `_config.yml`.
+Accounts on other sites live only in `_data/accounts.yml`: the Contact me page lists all of
+them as cards, and other pages link by key (e.g. `{{ site.data.accounts.github.url }}`). Each account's
+`icon` is a self-hosted, brand-colored SVG in `assets/icons/`; sources and licenses are listed
+under "Attribution" in README.md. Keep that list updated when adding an icon.
 There is no blog: it was removed in Dec 2026 (old posts lived in `_posts/`, see git history).
 
 ## Dependency status (last checked 2026-12-10)
@@ -35,7 +40,10 @@ anything that touches layouts, includes or plugins.
 
 - `_includes/header.html`: nav shows pages that have a `title`, uses `nav_title` when set,
   and skips pages with `show_in_nav: false`.
-- `_includes/footer.html`: simplified footer that shows only the social icons.
+- No footer: `_layouts/default.html` is minima's default layout without the footer include, and
+  `default-extended.html` leaves it out too. Contact links live on the Contact me page instead.
+- `_plugins/drop_theme_assets.rb`: keeps minima's unused `minima-social-icons.svg` out of the
+  build (`exclude` doesn't apply to theme files).
 - `_includes/head.html`: minima's head without `{% feed_meta %}` (there is no feed) and without
   the Google Analytics include.
 - `_layouts/default-extended.html`: full-width layout used by the home page.

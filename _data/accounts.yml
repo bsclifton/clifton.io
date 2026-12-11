@@ -1,0 +1,34 @@
+# The one list of my accounts on other sites. The Contact me page lists them all, in this
+# order; other pages link to one by key, e.g. {{ site.data.accounts.github.url }}.
+# On the Contact me page each one is a card: icon on the left; description, handle and name
+# on the right.
+youtube:
+  name: YouTube
+  description: Videos working on cars
+  icon: /assets/icons/youtube.svg
+  handle: "@bsclifton"
+  url: https://www.youtube.com/@bsclifton
+github:
+  name: GitHub
+  description: Open source code I work on
+  icon: /assets/icons/github.svg
+  handle: bsclifton
+  url: https://github.com/bsclifton
+linkedin:
+  name: LinkedIn
+  description: My career and work history
+  icon: /assets/icons/linkedin.svg
+  handle: bsclifton
+  url: https://www.linkedin.com/in/bsclifton
+x:
+  name: X
+  description: Posting about coding
+  icon: /assets/icons/x.svg
+  handle: "@_brianclifton"
+  url: https://x.com/_brianclifton
+ebay:
+  name: eBay
+  description: Car parts I'm selling
+  icon: /assets/icons/ebay.svg
+  handle: expertinternetuser
+  url: https://www.ebay.com/sch/i.html?_nkw&_armrs=1&_ipg&_from&_ssn=expertinternetuser

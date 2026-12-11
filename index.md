@@ -11,9 +11,8 @@ description: Brian Clifton is an American computer programmer and businessman li
 <div class="landing-intro" markdown="1">
   My goal is to make a difference in people's lives.
 
-  I've been writing code since 1993 and I want to share all the things I've learned along the way.
+  I've been programming computers since 1993 and I love fixing things and helping people.
 
-  I'm always learning new things, <a title="My GitHub profile" href="https://github.com/{{site.github_username}}" rel="me nofollow noopener" target="_blank">contributing on GitHub</a>,
-  <a title="My Twitter account" href="https://www.twitter.com/{{site.twitter_username}}" rel="me nofollow noopener" target="_blank">posting about coding</a>,
-  and working on cars.
+  I'm always learning new things, <a title="My GitHub profile" href="{{ site.data.accounts.github.url }}" rel="me nofollow noopener" target="_blank">writing code</a>,
+  traveling and exploring, and working on cars.
 </div>
