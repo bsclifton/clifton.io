@@ -49,7 +49,8 @@ anything that touches layouts, includes or plugins.
   at `/cars/1994-sl320/gallery/`. The section list lives in `_data/sl320_gallery.yml`, and
   `_includes/gallery-index.html` renders it as the index at the top and bottom of each page.
   To add a section, create the page and add one entry to the data file.
-- The 1991 560SEC gallery still uses numbered pages (`/gallery/2/` etc.) with prev/next links.
+- The 1991 560SEC gallery works the same way (Exterior, Interior, Trunk, Engine bay):
+  `cars/1991-560sec-gallery*.md`, with its section list in `_data/sec560_gallery.yml`.
 
 ## Gotchas
 
