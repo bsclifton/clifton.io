@@ -1,0 +1,32 @@
+{%- comment -%}
+  A photo, shown as its web-sized thumbnail (made by scripts/make_thumbnails.py) and linked to
+  the full-size original. Parameters:
+    src     path under assets/, e.g. "cars-1994-sl320/sl001.jpg" (required)
+    alt     alt text; defaults to the page's `photo_alt` front matter
+    height  display height in px; width is scaled to match (default: the thumbnail's size)
+    link    "false" to show the photo without linking to the original
+    loading "eager" for photos at the top of a page (default "lazy")
+{%- endcomment -%}
+{%- assign photo = site.data.thumbs[include.src] -%}
+{%- assign alt = include.alt | default: page.photo_alt -%}
+{%- if photo -%}
+  {%- assign photo_src = "/assets/" | append: photo.thumb -%}
+  {%- if include.height -%}
+    {%- assign photo_height = include.height | plus: 0 -%}
+    {%- assign photo_width = photo.width | times: photo_height | divided_by: photo.height -%}
+  {%- else -%}
+    {%- assign photo_width = photo.width -%}
+    {%- assign photo_height = photo.height -%}
+  {%- endif -%}
+{%- else -%}
+  {%- comment -%} No thumbnail yet: fall back to the original. {%- endcomment -%}
+  {%- assign photo_src = "/assets/" | append: include.src -%}
+{%- endif -%}
+{%- capture photo_img -%}
+<img src="{{ photo_src | relative_url }}" alt="{{ alt | escape }}"{% if photo_width %} width="{{ photo_width }}" height="{{ photo_height }}"{% endif %} loading="{{ include.loading | default: 'lazy' }}" />
+{%- endcapture -%}
+{%- if include.link == "false" -%}
+{{ photo_img }}
+{%- else -%}
+<a href="{{ '/assets/' | append: include.src | relative_url }}">{{ photo_img }}</a>
+{%- endif -%}

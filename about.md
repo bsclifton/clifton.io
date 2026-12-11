@@ -17,7 +17,7 @@ permalink: /about/
     "gender": "Male",
     "jobTitle": "Software Engineer",
     "url": "https://clifton.io/",
-    "image": "https://s.gravatar.com/avatar/fe7f05dee3da7c0b816bac01d40c2f5a?s=512&r=g",
+    "image": {{ '/assets/landing-portrait.jpg' | absolute_url | jsonify }},
     "knowsLanguage":
     [
         "English",
@@ -25,9 +25,9 @@ permalink: /about/
     ],
     "sameAs":
     [
-        "https://www.linkedin.com/in/bsclifton",
-        "https://x.com/_brianclifton",
-        "https://www.youtube.com/@bsclifton"
+{%- for entry in site.data.accounts %}
+        {{ entry[1].url | jsonify }}{% unless forloop.last %},{% endunless %}
+{%- endfor %}
     ]
 }
 </script>
@@ -37,11 +37,11 @@ As the VP of Engineering, I get to manage development on the Desktop, Android, a
 It's been amazing seeing our company and product grow!
 
 <div class="about-pictures">
-  <image src="/assets/about-brave-together-2017.png" />
+  {% include photo.html src="about-brave-together-2017.png" alt="The Brave team together in 2017" link="false" %}
 
-  <image src="/assets/about-brave-brendan.jpg" height="200px" />
-  <image src="/assets/about-brave-chrome-cake.jpg" height="200px" />
-  <image src="/assets/about-brave-cake-cut.jpg" height="200px" />
+  {% include photo.html src="about-brave-brendan.jpg" alt="With Brendan at the Brave office" height="200" link="false" %}
+  {% include photo.html src="about-brave-chrome-cake.jpg" alt='Cake from the Chrome team: "Congratulations on launching Brave 1.0! Love, Chrome"' height="200" link="false" %}
+  {% include photo.html src="about-brave-cake-cut.jpg" alt="Cutting the cake at a Brave celebration" height="200" link="false" %}
 </div>
 
 -----
@@ -67,8 +67,8 @@ It's been amazing seeing our company and product grow!
 </table>
 
 <div class="about-pictures">
-  <image src="/assets/about-intel.png" height="250px" />
-  <image src="/assets/about-godaddy.jpg" height="250px" />
+  {% include photo.html src="about-intel.png" alt="Intel LTD Automation Ops Challenge 2007 team photo collage" height="250" link="false" %}
+  {% include photo.html src="about-godaddy.jpg" alt="At a GoDaddy event" height="250" link="false" %}
 </div>
 
 -----
@@ -76,9 +76,9 @@ It's been amazing seeing our company and product grow!
 Some friends and I formed **Morgopolis Studios, LLC** in 2012 and released our first video game, [Magicians &amp; Looters](http://mal-game.com/), for the Xbox 360 Indie Games marketplace. It’s also available [for PC on Steam](https://store.steampowered.com/app/284180/Magicians__Looters/).
 
 <div class="about-pictures">
-  <image src="/assets/about-mal-uat.jpg" height="140px" />
-  <image src="/assets/about-mal-screencap.jpg"  height="140px" />
-  <image src="/assets/about-mal-team.jpg" height="140px" />
+  {% include photo.html src="about-mal-uat.jpg" alt="Working on Magicians & Looters in a UAT computer lab" height="140" link="false" %}
+  {% include photo.html src="about-mal-screencap.jpg" alt="Magicians & Looters gameplay screenshot" height="140" link="false" %}
+  {% include photo.html src="about-mal-team.jpg" alt="The Morgopolis Studios team" height="140" link="false" %}
 </div>
 
 -----
@@ -86,6 +86,6 @@ Some friends and I formed **Morgopolis Studios, LLC** in 2012 and released our f
 I’ve been writing software since the early 1990s (when I was 10 or 11 years old) and I still love it. I attended and got a bachelor's degree from **UAT** (University of Advancing Technology) here in the valley (Tempe, Arizona, USA).
 
 <div class="about-pictures">
-  <image src="/assets/about-old-performa-476.png" height="250px" />
-  <image src="/assets/about-old-apartment-tempe.jpg" height="250px" />
+  {% include photo.html src="about-old-performa-476.png" alt="At my Macintosh Performa 476 in the 1990s" height="250" link="false" %}
+  {% include photo.html src="about-old-apartment-tempe.jpg" alt="My old apartment in Tempe" height="250" link="false" %}
 </div>

@@ -9,14 +9,14 @@ permalink: /cars/
 
 Details and pictures for cars that I've owned and worked on over the years.
 
-I **love** classic Mercedes-Benz from the 1980's and 1990s.
+I **love** classic Mercedes-Benz from the 1980s and 1990s.
 
 ## Currently owned
 
 <table>
   <tr>
     <td>
-      <image src="/assets/cars-1987-300d-1.jpg" />
+      {% include photo.html src="cars-1987-300d-1.jpg" alt="1987 Mercedes-Benz 300D" link="false" %}
     </td>
     <td>
       <a href="/cars/1987-300d/">1987 Mercedes-Benz 300D</a>
@@ -33,7 +33,7 @@ I **love** classic Mercedes-Benz from the 1980's and 1990s.
 <table>
   <tr>
     <td>
-      <image src="/assets/cars-1987-300sdl-1.jpg" />
+      {% include photo.html src="cars-1987-300sdl-1.jpg" alt="1987 Mercedes-Benz 300SDL" link="false" %}
     </td>
     <td>
       <a href="/cars/1987-300sdl/">1987 Mercedes-Benz 300SDL</a>
@@ -46,7 +46,7 @@ I **love** classic Mercedes-Benz from the 1980's and 1990s.
   </tr>
   <tr>
     <td>
-      <image src="/assets/cars-1991-560sec-1.jpg" />
+      {% include photo.html src="cars-1991-560sec-1.jpg" alt="1991 Mercedes-Benz 560SEC" link="false" %}
     </td>
     <td>
       <a href="/cars/1991-560sec/">1991 Mercedes-Benz 560SEC</a>
@@ -59,7 +59,7 @@ I **love** classic Mercedes-Benz from the 1980's and 1990s.
   </tr>
   <tr>
     <td>
-      <image src="/assets/cars-1994-sl320-1.jpg" />
+      {% include photo.html src="cars-1994-sl320-1.jpg" alt="1994 Mercedes-Benz SL320" link="false" %}
     </td>
     <td>
       <a href="/cars/1994-sl320/">1994 Mercedes-Benz SL320</a>

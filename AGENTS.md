@@ -41,6 +41,10 @@ anything that touches layouts, includes or plugins.
 
 ## Customizations on top of minima
 
+- `_plugins/external_links.rb`: every link to another site gets `rel="nofollow noopener"
+  target="_blank"` at build time, plus `me` when it points to one of the accounts in
+  `_data/accounts.yml`. Write plain links in pages and Markdown; don't add these by hand.
+
 - `_includes/header.html`: nav shows pages that have a `title`, uses `nav_title` when set,
   and skips pages with `show_in_nav: false`.
 - No footer: `_layouts/default.html` is minima's default layout without the footer include, and
@@ -51,8 +55,21 @@ anything that touches layouts, includes or plugins.
 - `_includes/head.html`: minima's head without `{% feed_meta %}` (there is no feed) and without
   the Google Analytics include.
 - `_layouts/default-extended.html`: full-width layout used by the home page.
-- `assets/main.scss`: loads minima with `@use`, then overrides styles. The `.post-header` and `.post-title`
+- `assets/main.scss`: loads minima with `@use`, then overrides styles, grouped by page. Use the
+  color variables at the top instead of raw hex values, and match minima's selectors (e.g.
+  `&, &:visited`) instead of using `!important`. The `.post-header` and `.post-title`
   rules are NOT blog leftovers: minima's `page` layout uses them on About and the car pages.
+
+## Photos
+
+- Every page photo goes through `_includes/photo.html`: it serves the thumbnail from
+  `assets/thumbs/` (sizes in `_data/thumbs.yml`) with alt text, width/height and
+  `loading="lazy"`, linked to the original. Use `<img>` with alt text for anything else; never
+  `<image>`.
+- After adding or changing photos, run `python3 scripts/strip_metadata.py` (lossless; keeps
+  color profiles) and then `python3 scripts/make_thumbnails.py`. Originals must not carry EXIF/GPS
+  metadata; all current ones were stripped in Dec 2026 (older copies remain in git history).
+- `img { height: auto; }` in `main.scss` keeps photos in proportion when they're scaled down.
 
 ## Car galleries
 

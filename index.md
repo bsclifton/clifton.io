@@ -4,7 +4,7 @@ description: Brian Clifton is an American computer programmer and businessman li
 ---
 
 <div class="landing-portrait-jumbo">
-  <img src="/assets/landing-portrait.jpg" width="240px" />
+  {% include photo.html src="landing-portrait.jpg" alt="Brian Clifton" height="240" link="false" loading="eager" %}
   <h1>Hi, I'm Brian :)</h1>
 </div>
 
